@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javascript project</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        
+        .button12{
+            background-color: rgba(0, 0, 0, 0.951);
+            color: white;
+            padding: 10px 20px;
+         border-radius: 25%;
+            cursor: pointer;
+        }
+        .issub{
+            background-color: red;
+            color: white;
+        }
+        .calback{
+            background-color: rgb(102, 254, 42);
+            color: rgb(46, 9, 159);
+            padding: 10px 20px;
+            border-radius: 5%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body >
+    <div >
+        <h1>Youtube Subscribe button</h1>
+        <button onclick="subscribe()"class="button12">Subscribe</button>
+    </div>
+    <p>amazon shipping calculater</p>
+    <p>if order cost is more than 40$ then shipping is 10$ else free</p>
+    <input placeholder="cost of order" onkeydown="
+    if(event.key==='Enter'){
+      calculatetotal();  
+    }
+    
+    " class="costinput">
+    <button onclick="calculatetotal()
+    " class="calback">calculater</button>
+    <p class="totalcost"></p>
+ <script>
+    function calculatetotal(){
+        const costinput=document.querySelector('.costinput');
+        let cost=Number(costinput.value);
+        if(cost>40){
+            cost=cost+10;
+                }
+        else{
+            cost;
+        }
+        console.log(cost);
+        document.querySelector('.totalcost').innerText='total cost is = $' +cost;
+
+    }
+    function subscribe(){
+        const button1= document.querySelector('.button12');
+        if(button1.innerText ==='subscribe'){
+            button1.innerText='subscribed';
+            button1.classList.add('issub');
+        }
+        else{
+            button1.innerText='subscribe';
+            button1.classList.remove('issub');
+        }
+    }
+ </script>
+</body>
+
+</html>  
